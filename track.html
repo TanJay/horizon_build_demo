@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harbor Parcel: track your delivery</title>
+  <meta name="description" content="Track your Harbor Parcel delivery by tracking number. See the current status, estimated delivery, and full history.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M9 12l7-4 7 4v8l-7 4-7-4z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script type="module" src="src/track.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Harbor Parcel home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8"></rect>
+          <path d="M9 12l7-4 7 4v8l-7 4-7-4z"></path>
+          <path d="M9 12l7 4 7-4M16 16v8"></path>
+        </svg>
+        <span>Harbor Parcel</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="./">Home</a></li>
+          <li><a href="track.html">Track</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" aria-labelledby="track-title">
+      <div class="container track-inner">
+        <h1 id="track-title">Track your delivery</h1>
+        <p class="section-intro">Enter your tracking number to see where your parcel is and what happens next.</p>
+
+        <form id="track-form" class="track-form" novalidate>
+          <div class="field">
+            <label for="tracking-number">Tracking number</label>
+            <input id="tracking-number" name="tracking-number" type="text" placeholder="e.g. HP-48213" required autocomplete="off">
+          </div>
+          <button class="button" type="submit">Track parcel</button>
+        </form>
+
+        <div id="track-result" class="track-result" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="brand footer-brand">Harbor Parcel</p>
+        <p>Open Monday to Saturday, 7:00 to 20:00.</p>
+      </div>
+      <p class="footer-small">&copy; <span id="year">2026</span> Harbor Parcel. A fictional company for demonstration purposes.</p>
+    </div>
+  </footer>
+</body>
+</html>
