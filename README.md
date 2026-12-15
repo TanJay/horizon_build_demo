@@ -9,16 +9,18 @@ Live site: https://tanjay.github.io/horizon_build_demo/
 ## File layout
 
 ```
-index.html              Landing page: header, hero, services, prices form, footer
+index.html              Landing page: header, hero, services, prices form, opening hours, footer
 track.html              Tracking page: form to look up a parcel by tracking number
 styles.css              All styles (one accent colour, system fonts, responsive)
 src/pricing.js          Pure pricing logic: priceFor(weightKg, zone), validateInput, billableWeight, formatPrice
 src/tracking.js         Pure tracking logic: findShipment, formatShipment, formatNotFound
-src/app.js              DOM wiring: connects the prices form to src/pricing.js
+src/hours.js            Pure opening-hours logic: WEEKLY_SCHEDULE, COMPANY_TIME_ZONE, isOpen(date)
+src/app.js              DOM wiring: connects the prices form to src/pricing.js and the hours status to src/hours.js
 src/track.js            DOM wiring: connects the tracking form to src/tracking.js
 src/data/shipments.json Sample shipments used by the tracking page
 tests/pricing.test.js   node:test tests for src/pricing.js
 tests/tracking.test.js  node:test tests for src/tracking.js
+tests/hours.test.js     node:test tests for src/hours.js
 .github/workflows/      CI (ci.yml) and GitHub Pages deploy (deploy.yml)
 ```
 
@@ -44,6 +46,43 @@ or `npx serve .`.
 ## Pricing
 
 Three zones: `local`, `national` and `international`. A price is a zone base rate plus a per-kilo rate. Weight is billed in 0.5 kg steps, rounded up, and parcels up to 30 kg are accepted. Invalid input makes `priceFor` throw a `RangeError`; `validateInput` returns the problems as a list of messages for the form.
+
+## Opening hours
+
+The landing page has an **Opening hours** section (linked from the header as "Hours") that shows the weekly schedule and whether Harbor Parcel is open right now.
+
+### Weekly schedule
+
+| Day | Hours |
+|---|---|
+| Monday | 7:00 to 20:00 |
+| Tuesday | 7:00 to 20:00 |
+| Wednesday | 7:00 to 20:00 |
+| Thursday | 7:00 to 20:00 |
+| Friday | 7:00 to 20:00 |
+| Saturday | 7:00 to 20:00 |
+| Sunday | Closed |
+
+Public holidays and special closures are not handled.
+
+### Open-now status
+
+The section includes a status indicator that says **Open now** or **Closed now** based on the current time. It updates on page load and then every minute, without a page reload. The indicator uses `aria-live` so screen readers announce changes.
+
+### Fixed company time zone
+
+All open/closed decisions use a single fixed company time zone of **UTC+02:00**, defined in `src/hours.js`. The visitor's browser or system locale does not affect the result. Times shown on the page are in this time zone.
+
+### Pure hours logic
+
+`src/hours.js` contains the pure, DOM-free functions and constants:
+
+- `COMPANY_UTC_OFFSET_MINUTES` — the fixed company time zone offset in minutes (120 for UTC+02:00).
+- `COMPANY_TIME_ZONE` — a human-readable label for the time zone (`"UTC+02:00"`).
+- `WEEKLY_SCHEDULE` — a frozen object keyed by JS day-of-week number (0 = Sunday … 6 = Saturday). Closed days have a value of `null`; operating days have `{ open: "07:00", close: "20:00" }`.
+- `isOpen(date)` — returns `true` when Harbor Parcel is open at the given instant, judged in the fixed company time zone. Returns `false` for invalid or non-Date input. Opening at exactly 07:00 counts as open; closing at exactly 20:00 counts as closed.
+
+Tests for these functions live in `tests/hours.test.js`.
 
 ## Delivery tracking
 
