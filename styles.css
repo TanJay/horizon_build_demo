@@ -224,6 +224,70 @@ select {
 }
 .price-note { color: var(--muted); font-size: 0.95rem; }
 
+/* Tracking */
+.track-inner { max-width: 40rem; }
+.track-form {
+  display: grid;
+  gap: 1.1rem;
+  padding: 1.75rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px -18px rgb(15 23 42 / 0.25);
+}
+.track-result {
+  margin-top: 1.5rem;
+  min-height: 1.6em;
+}
+.track-result.is-error { color: var(--error); }
+.track-status {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.track-eta {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+}
+.track-history {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+.track-history-item {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.track-history-item:last-child { border-bottom: none; padding-bottom: 0; }
+.track-history-marker {
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-top: 0.45rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.track-history-time {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.track-history-status {
+  text-transform: capitalize;
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+.track-history-place { color: var(--muted); }
+
 /* Footer */
 .site-footer { padding: 2.5rem 0; color: var(--muted); }
 .footer-inner {

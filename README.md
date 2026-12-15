@@ -10,11 +10,15 @@ Live site: https://tanjay.github.io/horizon_build_demo/
 
 ```
 index.html              Landing page: header, hero, services, prices form, footer
+track.html              Tracking page: form to look up a parcel by tracking number
 styles.css              All styles (one accent colour, system fonts, responsive)
 src/pricing.js          Pure pricing logic: priceFor(weightKg, zone), validateInput, billableWeight, formatPrice
+src/tracking.js         Pure tracking logic: findShipment, formatShipment, formatNotFound
 src/app.js              DOM wiring: connects the prices form to src/pricing.js
-src/data/shipments.json Sample shipments (not used by the site yet, see below)
+src/track.js            DOM wiring: connects the tracking form to src/tracking.js
+src/data/shipments.json Sample shipments used by the tracking page
 tests/pricing.test.js   node:test tests for src/pricing.js
+tests/tracking.test.js  node:test tests for src/tracking.js
 .github/workflows/      CI (ci.yml) and GitHub Pages deploy (deploy.yml)
 ```
 
@@ -41,6 +45,30 @@ or `npx serve .`.
 
 Three zones: `local`, `national` and `international`. A price is a zone base rate plus a per-kilo rate. Weight is billed in 0.5 kg steps, rounded up, and parcels up to 30 kg are accepted. Invalid input makes `priceFor` throw a `RangeError`; `validateInput` returns the problems as a list of messages for the form.
 
+## Delivery tracking
+
+A **Track** page (`track.html`) lets customers look up a delivery by tracking number. The link appears in the header navigation on both the landing page and the tracking page.
+
+### How it works
+
+1. The customer enters a tracking number in the form and submits.
+2. JavaScript fetches `src/data/shipments.json` (relative path) and looks up the shipment by `id`.
+3. If a match is found, the page shows the current status, the estimated delivery date/time, and the full step-by-step history (oldest first). Each history step shows its time, status, and place.
+4. If no match is found, the page shows a friendly message asking the customer to check their number.
+5. The result area uses `aria-live` so screen readers announce updates.
+
+Lookup is **case-sensitive** and matches the exact `id` values in `src/data/shipments.json`.
+
+### Pure tracking logic
+
+`src/tracking.js` contains the pure, DOM-free functions:
+
+- `findShipment(shipments, id)` — returns the matching shipment object, or `null` when no match is found.
+- `formatShipment(shipment)` — returns an object with `status`, `eta`, and a `history` array (each step has `time`, `status`, and `place`), or `null` for invalid input.
+- `formatNotFound()` — returns the friendly not-found message string.
+
+Tests for these functions live in `tests/tracking.test.js`.
+
 ## Available data: shipments
 
 `src/data/shipments.json` holds nine sample shipments. Each one looks like this:
@@ -57,7 +85,7 @@ Three zones: `local`, `national` and `international`. A price is a zone base rat
 }
 ```
 
-`status` is one of `label_created`, `collected`, `in_transit`, `out_for_delivery`, `delivered`, and `history` lists every step, oldest first. The site does not read this file yet. It is there for a future "track my delivery" feature.
+`status` is one of `label_created`, `collected`, `in_transit`, `out_for_delivery`, `delivered`, and `history` lists every step, oldest first. The tracking page reads this file at runtime.
 
 ## Conventions for contributors
 
