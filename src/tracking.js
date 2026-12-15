@@ -42,5 +42,5 @@ export function formatShipment(shipment) {
  * does not match any shipment.
  */
 export function formatNotFound() {
-  return 'We could not find that tracking number, please check your number and try again.';
+  return 'Tracking number not found, please check your number and try again.';
 }
