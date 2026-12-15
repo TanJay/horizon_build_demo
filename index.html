@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harbor Parcel: parcels delivered, calmly</title>
+  <meta name="description" content="Harbor Parcel delivers parcels across the city, the country and the world. Check a price in seconds.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M9 12l7-4 7 4v8l-7 4-7-4z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Harbor Parcel home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8"></rect>
+          <path d="M9 12l7-4 7 4v8l-7 4-7-4z"></path>
+          <path d="M9 12l7 4 7-4M16 16v8"></path>
+        </svg>
+        <span>Harbor Parcel</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#prices">Prices</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Parcel delivery, without the fuss</p>
+        <h1>From your door to theirs, <span class="accent">on time</span>.</h1>
+        <p class="lede">Harbor Parcel collects, carries and delivers parcels across the city, the country and the world. Clear prices, careful hands, no surprises.</p>
+        <div class="hero-actions">
+          <a class="button" href="#prices">Check a price</a>
+          <a class="button button-ghost" href="#services">See our services</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section" aria-labelledby="services-title">
+      <div class="container">
+        <h2 id="services-title">Services</h2>
+        <p class="section-intro">Three ways to send, one standard of care.</p>
+        <div class="services">
+          <article class="service">
+            <span class="service-icon" aria-hidden="true">01</span>
+            <h3>Same-day local</h3>
+            <p>Booked before noon, delivered across the city by evening. Ideal for documents, gifts and last-minute orders.</p>
+          </article>
+          <article class="service">
+            <span class="service-icon" aria-hidden="true">02</span>
+            <h3>National in two days</h3>
+            <p>Door-to-door delivery anywhere in the country within two working days, with a photo on delivery.</p>
+          </article>
+          <article class="service">
+            <span class="service-icon" aria-hidden="true">03</span>
+            <h3>International</h3>
+            <p>Customs paperwork prepared for you and parcels tracked at every hand-over, to over 120 countries.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="prices" class="section section-tinted" aria-labelledby="prices-title">
+      <div class="container prices-inner">
+        <div>
+          <h2 id="prices-title">Prices</h2>
+          <p class="section-intro">Enter the weight and where it is going. We bill in half-kilo steps, rounded up, and carry parcels up to 30 kg.</p>
+        </div>
+        <form id="price-form" class="price-form" novalidate>
+          <div class="field">
+            <label for="weight">Weight (kg)</label>
+            <input id="weight" name="weight" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="e.g. 2.5" required>
+          </div>
+          <div class="field">
+            <label for="zone">Destination zone</label>
+            <select id="zone" name="zone" required>
+              <option value="">Choose a zone</option>
+            </select>
+          </div>
+          <button class="button" type="submit">Get price</button>
+          <p id="price-result" class="price-result" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="brand footer-brand">Harbor Parcel</p>
+        <p>Open Monday to Saturday, 7:00 to 20:00.</p>
+      </div>
+      <p class="footer-small">&copy; <span id="year">2026</span> Harbor Parcel. A fictional company for demonstration purposes.</p>
+    </div>
+  </footer>
+</body>
+</html>
