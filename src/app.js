@@ -1,5 +1,6 @@
 // DOM wiring for the price calculator. All pricing logic lives in pricing.js.
 import { ZONES, MAX_WEIGHT_KG, validateInput, billableWeight, priceFor, formatPrice } from './pricing.js';
+import { isOpen } from './hours.js';
 
 const form = document.querySelector('#price-form');
 const weightInput = document.querySelector('#weight');
@@ -38,6 +39,20 @@ function showPrice(event) {
 }
 
 form.addEventListener('submit', showPrice);
+
+// Live open/closed status for the hours section.
+const hoursStatus = document.querySelector('#hours-status');
+
+function updateHoursStatus() {
+  if (!hoursStatus) return;
+  const open = isOpen(new Date());
+  hoursStatus.textContent = open ? 'Open now' : 'Closed now';
+  hoursStatus.classList.toggle('is-open', open);
+  hoursStatus.classList.toggle('is-closed', !open);
+}
+
+updateHoursStatus();
+setInterval(updateHoursStatus, 60_000);
 
 const year = document.querySelector('#year');
 if (year) year.textContent = String(new Date().getFullYear());
